@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f5f0e8;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --border: #2a2a2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.8s ease forwards; }
+.animate-fade-in { animation: fadeIn 1s ease forwards; }
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #c9a96e 0%, #e8d5a3 50%, #c9a96e 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.product-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(201,169,110,0.15); }
+
+.btn-gold {
+  background: linear-gradient(135deg, #c9a96e, #a67c52);
+  color: #0a0a0a; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; font-size: 0.75rem; padding: 1rem 2.5rem;
+  border: none; cursor: pointer; transition: all 0.3s ease;
+  display: inline-block; text-align: center;
+}
+.btn-gold:hover { background: linear-gradient(135deg, #e8d5a3, #c9a96e); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,169,110,0.4); }
+
+.btn-outline {
+  background: transparent; color: #c9a96e; border: 1px solid #c9a96e;
+  font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+  font-size: 0.75rem; padding: 0.875rem 2rem; cursor: pointer;
+  transition: all 0.3s ease; display: inline-block; text-align: center;
+}
+.btn-outline:hover { background: #c9a96e; color: #0a0a0a; }
+
+.gold-divider { height: 1px; background: linear-gradient(90deg, transparent, #c9a96e, transparent); margin: 2rem 0; }
+
+input, textarea, select {
+  background: #141414; border: 1px solid #2a2a2a; color: #f5f0e8;
+  padding: 0.875rem 1rem; font-size: 0.875rem; width: 100%;
+  outline: none; transition: border-color 0.2s ease;
+}
+input:focus, textarea:focus, select:focus { border-color: #c9a96e; }
+input::placeholder, textarea::placeholder { color: #555; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 3px; }
