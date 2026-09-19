@@ -1,37 +1,46 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
+import type { Metadata } from 'next';
+import { Cormorant_Garamond, Montserrat } from 'next/font/google';
+import './globals.css';
+import Navbar from '@/components/Navbar';
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
+const cormorant = Cormorant_Garamond({ variable: '--font-cormorant', subsets: ['latin'], weight: ['300','400','500','600','700'] });
+const montserrat = Montserrat({ variable: '--font-montserrat', subsets: ['latin'], weight: ['300','400','500','600'] });
 
 export const metadata: Metadata = {
-  title: "LUMIÈRE | Parfums de Luxe",
-  description: "Découvrez notre collection exclusive de parfums haut de gamme.",
+  title: 'LUMIÈRE | Maison de Parfums',
+  description: "Fragrances d exception creees par nos maitres parfumeurs. Collection exclusive haut de gamme.",
+  keywords: "parfums luxe, fragrances haut de gamme, parfumerie, Algerie",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body className={`${cormorant.variable} ${montserrat.variable} antialiased`} style={{ background: '#0a0a0a', color: '#f5f0e8', fontFamily: 'var(--font-montserrat), sans-serif' }}>
+    <html lang='fr'>
+      <body className={`${cormorant.variable} ${montserrat.variable}`}>
         <Navbar />
         <main>{children}</main>
-        <footer style={{ borderTop: '1px solid #2a2a2a', padding: '3rem 0', marginTop: '5rem' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-cormorant), serif', fontSize: '1.75rem', color: '#c9a96e', marginBottom: '0.5rem', letterSpacing: '0.3em' }}>LUMIÈRE</p>
-            <p style={{ fontSize: '0.65rem', color: '#666', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Maison de Parfums · Fondée 2024</p>
-            <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, #c9a96e, transparent)', margin: '1.5rem auto', maxWidth: '300px' }}></div>
-            <p style={{ fontSize: '0.75rem', color: '#444' }}>© 2024 Lumière Parfums. Tous droits réservés. · Paiement à la livraison uniquement</p>
+        <footer style={{ background:'#080808', borderTop:'1px solid #1a1a1a', padding:'4rem 0 2rem' }}>
+          <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 2rem' }}>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))', gap:'3rem', marginBottom:'3rem' }}>
+              <div>
+                <p style={{ fontFamily:'var(--font-cormorant)', fontSize:'1.75rem', color:'#d4b96a', letterSpacing:'0.4em', marginBottom:'1rem' }}>LUMIÈRE</p>
+                <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.7rem', color:'#555', lineHeight:1.8, fontWeight:300 }}>Maison de parfums fondée sur l'art olfactif et l'excellence artisanale.</p>
+              </div>
+              <div>
+                <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.6rem', letterSpacing:'0.3em', color:'#666', textTransform:'uppercase', marginBottom:'1rem' }}>Navigation</p>
+                {['Accueil', 'Collection', 'Panier'].map(l => (
+                  <a key={l} href={l==='Accueil'?'/':l==='Collection'?'/collection':'/cart'} style={{ display:'block', fontFamily:'var(--font-montserrat)', fontSize:'0.8rem', color:'#888', textDecoration:'none', marginBottom:'0.6rem', transition:'color .2s' }}>{l}</a>
+                ))}
+              </div>
+              <div>
+                <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.6rem', letterSpacing:'0.3em', color:'#666', textTransform:'uppercase', marginBottom:'1rem' }}>Contact</p>
+                <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.8rem', color:'#888', fontWeight:300, lineHeight:1.8 }}>contact@lumiere-parfums.dz</p>
+                <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.8rem', color:'#888', fontWeight:300 }}>Paiement à la livraison</p>
+              </div>
+            </div>
+            <div className='divider-subtle' style={{ marginBottom:'2rem' }} />
+            <p style={{ fontFamily:'var(--font-montserrat)', fontSize:'0.65rem', color:'#333', textAlign:'center', letterSpacing:'0.1em' }}>
+              © 2024 Lumière Parfums · Tous droits réservés · Algérie
+            </p>
           </div>
         </footer>
       </body>

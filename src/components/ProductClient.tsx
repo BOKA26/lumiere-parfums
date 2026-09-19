@@ -1,96 +1,84 @@
-'use client'
-
-import { useState } from 'react'
-import Link from 'next/link'
-import { Product } from '@/types'
-import { useCart } from '@/store/cart'
-import { ArrowLeft, ShoppingBag, Minus, Plus } from 'lucide-react'
+"use client"
+import { useState } from "react"
+import Link from "next/link"
+import { Product } from "@/types"
+import { useCart } from "@/store/cart"
+import { ArrowLeft, Minus, Plus, ShoppingBag } from "lucide-react"
 
 export default function ProductClient({ product }: { product: Product }) {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
+  const F = "var(--font-montserrat)"
+  const C = "var(--font-cormorant)"
 
-  const handleAdd = () => {
-    addItem(product, qty)
-    setAdded(true)
-    setTimeout(() => setAdded(false), 2000)
-  }
+  const handle = () => { addItem(product, qty); setAdded(true); setTimeout(() => setAdded(false), 2000) }
 
   return (
-    <div style={{ paddingTop: '70px', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem' }}>
-        <Link href="/collection" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#666', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', marginBottom: '3rem' }}>
-          <ArrowLeft size={14} /> Retour à la collection
+    <div style={{ paddingTop:"72px", minHeight:"100vh" }}>
+      <div style={{ maxWidth:"1200px", margin:"0 auto", padding:"4rem 2.5rem" }}>
+        <Link href="/collection" style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", fontFamily:F, fontSize:"0.62rem", letterSpacing:"0.2em", textTransform:"uppercase", color:"#555", textDecoration:"none", marginBottom:"3rem" }}>
+          <ArrowLeft size={13} strokeWidth={1.5} /> Retour à la collection
         </Link>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'start' }} className="product-detail-grid">
-          <div style={{ position: 'sticky', top: '90px' }}>
-            <div style={{ position: 'relative', paddingBottom: '130%', overflow: 'hidden', background: '#111' }}>
-              <img src={product.image_url} alt={product.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-              <div style={{ position: 'absolute', top: '1.5rem', left: '1.5rem', background: 'rgba(201,169,110,0.2)', border: '1px solid rgba(201,169,110,0.4)', padding: '0.3rem 0.9rem' }}>
-                <span style={{ color: '#c9a96e', fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>{product.category}</span>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"6rem", alignItems:"start" }} className="grid-2">
+          <div style={{ position:"sticky", top:"92px" }}>
+            <div style={{ position:"relative", overflow:"hidden", background:"#111" }}>
+              <img src={product.image_url} alt={product.name} style={{ width:"100%", aspectRatio:"3/4", objectFit:"cover", display:"block" }} />
+              <div style={{ position:"absolute", top:"1.25rem", left:"1.25rem", background:"rgba(8,8,8,0.55)", backdropFilter:"blur(8px)", border:"1px solid rgba(184,151,62,0.3)", padding:"0.3rem 0.9rem" }}>
+                <span style={{ fontFamily:F, color:"#b8973e", fontSize:"0.58rem", letterSpacing:"0.2em", textTransform:"uppercase" }}>{product.category}</span>
               </div>
             </div>
           </div>
 
           <div>
-            <p style={{ color: '#c9a96e', fontSize: '0.65rem', letterSpacing: '0.4em', textTransform: 'uppercase', marginBottom: '1rem' }}>Lumière Parfums</p>
-            <h1 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, lineHeight: 1.1, marginBottom: '1rem' }}>{product.name}</h1>
-            <p style={{ color: '#666', fontSize: '0.8rem', marginBottom: '2rem' }}>{product.volume_ml}ml · Eau de Parfum</p>
+            <p style={{ fontFamily:F, fontSize:"0.6rem", letterSpacing:"0.4em", textTransform:"uppercase", color:"#b8973e", marginBottom:"1.25rem" }}>Lumière Parfums</p>
+            <h1 style={{ fontFamily:C, fontSize:"clamp(2.5rem,4vw,3.75rem)", fontWeight:300, lineHeight:1.05, marginBottom:"0.75rem" }}>{product.name}</h1>
+            <p style={{ fontFamily:F, color:"#555", fontSize:"0.72rem", letterSpacing:"0.15em", marginBottom:"2rem" }}>{product.volume_ml}ml · Eau de Parfum</p>
+            <div className="divider-or" style={{ maxWidth:"80px", marginBottom:"2rem" }} />
+            <p style={{ fontFamily:F, color:"#777", fontSize:"0.88rem", lineHeight:2, marginBottom:"2.5rem", fontWeight:300 }}>{product.description}</p>
 
-            <div style={{ height: '1px', background: 'linear-gradient(90deg, #c9a96e, transparent)', marginBottom: '2rem' }} />
-
-            <p style={{ color: '#aaa', fontSize: '0.9rem', lineHeight: 1.9, marginBottom: '2.5rem' }}>{product.description}</p>
-
-            <div style={{ background: '#0d0d0d', border: '1px solid #1e1e1e', padding: '1.5rem', marginBottom: '2.5rem' }}>
-              <h3 style={{ fontSize: '0.65rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: '#666', marginBottom: '1.25rem' }}>Pyramide Olfactive</h3>
+            <div style={{ background:"#0d0d0d", border:"1px solid #1a1a1a", padding:"1.75rem", marginBottom:"2.5rem" }}>
+              <p style={{ fontFamily:F, fontSize:"0.58rem", letterSpacing:"0.3em", textTransform:"uppercase", color:"#444", marginBottom:"1.25rem" }}>Pyramide Olfactive</p>
               {[
-                { label: 'Notes de Tête', value: product.notes_top, icon: '◎' },
-                { label: 'Notes de Cœur', value: product.notes_heart, icon: '◉' },
-                { label: 'Notes de Fond', value: product.notes_base, icon: '●' },
+                {label:"Tête", value:product.notes_top, dot:"○"},
+                {label:"Cœur", value:product.notes_heart, dot:"●"},
+                {label:"Fond", value:product.notes_base, dot:"◉"},
               ].map(n => (
-                <div key={n.label} style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem', alignItems: 'baseline' }}>
-                  <span style={{ color: '#c9a96e', fontSize: '0.7rem', minWidth: '120px', letterSpacing: '0.1em' }}>{n.icon} {n.label}</span>
-                  <span style={{ color: '#aaa', fontSize: '0.85rem' }}>{n.value}</span>
+                <div key={n.label} style={{ display:"flex", gap:"1.5rem", marginBottom:"0.85rem", alignItems:"baseline" }}>
+                  <span style={{ fontFamily:F, color:"#b8973e", fontSize:"0.65rem", letterSpacing:"0.1em", minWidth:"90px" }}>{n.dot} Notes de {n.label}</span>
+                  <span style={{ fontFamily:C, color:"#aaa", fontSize:"1rem", letterSpacing:"0.05em" }}>{n.value}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem' }}>
-              <span style={{ fontFamily: 'var(--font-cormorant)', fontSize: '2rem', color: '#c9a96e' }}>{(product.price / 100).toLocaleString('fr-DZ')} DA</span>
-              <span style={{ fontSize: '0.75rem', color: product.stock > 5 ? '#5a9a6a' : product.stock > 0 ? '#c9a96e' : '#e74c3c' }}>
-                {product.stock > 5 ? '✓ En stock' : product.stock > 0 ? `⚠ ${product.stock} restants` : '✗ Épuisé'}
+            <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"2rem" }}>
+              <span style={{ fontFamily:C, fontSize:"2.25rem", color:"#d4b96a" }}>{(product.price/100).toLocaleString("fr-DZ")} <span style={{ fontSize:"1rem", color:"#555" }}>DA</span></span>
+              <span style={{ fontFamily:F, fontSize:"0.68rem", letterSpacing:"0.1em", color:product.stock>5?"#5a8a6a":product.stock>0?"#b8973e":"#8a4a4a" }}>
+                {product.stock>5?"✓ En stock":product.stock>0?`⚠ ${product.stock} restants`:"✗ Épuisé"}
               </span>
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #2a2a2a' }}>
-                <button onClick={() => setQty(Math.max(1, qty - 1))} style={{ background: 'none', border: 'none', color: '#f5f0e8', padding: '0.75rem 1rem', cursor: 'pointer' }}><Minus size={14} /></button>
-                <span style={{ padding: '0 1.25rem', fontSize: '0.95rem', minWidth: '50px', textAlign: 'center' }}>{qty}</span>
-                <button onClick={() => setQty(Math.min(product.stock, qty + 1))} style={{ background: 'none', border: 'none', color: '#f5f0e8', padding: '0.75rem 1rem', cursor: 'pointer' }}><Plus size={14} /></button>
+            <div style={{ display:"flex", gap:"1rem", alignItems:"center", marginBottom:"1.5rem" }}>
+              <div style={{ display:"flex", alignItems:"center", border:"1px solid #2a2a2a" }}>
+                <button onClick={() => setQty(Math.max(1,qty-1))} style={{ background:"none", border:"none", color:"#f5f0e8", padding:"0.85rem 1rem", cursor:"pointer" }}><Minus size={13} strokeWidth={1.5} /></button>
+                <span style={{ padding:"0 1.25rem", fontFamily:F, fontSize:"0.85rem", minWidth:"50px", textAlign:"center" }}>{qty}</span>
+                <button onClick={() => setQty(Math.min(product.stock,qty+1))} style={{ background:"none", border:"none", color:"#f5f0e8", padding:"0.85rem 1rem", cursor:"pointer" }}><Plus size={13} strokeWidth={1.5} /></button>
               </div>
-              <button onClick={handleAdd} disabled={product.stock === 0} className="btn-gold" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                <ShoppingBag size={16} />
-                {added ? 'Ajouté ✓' : 'Ajouter au Panier'}
+              <button onClick={handle} disabled={product.stock===0} className="btn-primary" style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:"0.5rem" }}>
+                <ShoppingBag size={15} strokeWidth={1.5} />
+                <span>{added?"Ajouté ✓":"Ajouter au Panier"}</span>
               </button>
             </div>
 
-            <Link href="/cart" className="btn-outline" style={{ width: '100%', display: 'block', textAlign: 'center' }}>
-              Commander Maintenant →
-            </Link>
+            <Link href="/cart" className="btn-ghost" style={{ width:"100%", display:"block", textAlign:"center" }}>Commander Maintenant →</Link>
 
-            <div style={{ marginTop: '2rem', padding: '1rem', background: 'rgba(201,169,110,0.05)', border: '1px solid rgba(201,169,110,0.1)', fontSize: '0.75rem', color: '#888', lineHeight: 1.8 }}>
-              💰 Paiement à la livraison · 🚚 Livraison dans toute l&apos;Algérie · 📦 Emballage premium
+            <div style={{ marginTop:"2rem", padding:"1.25rem", background:"rgba(184,151,62,0.04)", border:"1px solid rgba(184,151,62,0.1)", fontFamily:F, fontSize:"0.7rem", color:"#555", lineHeight:2, letterSpacing:"0.05em" }}>
+              💰 Paiement à la livraison · 🚚 Livraison partout en Algérie · 📦 Emballage luxe
             </div>
           </div>
         </div>
       </div>
-      <style>{`
-        @media (max-width: 768px) {
-          .product-detail-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
-        }
-      `}</style>
     </div>
   )
 }

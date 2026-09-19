@@ -1,53 +1,42 @@
-'use client'
-
-import Link from 'next/link'
-import { useState } from 'react'
-import { useCart } from '@/store/cart'
-import { ShoppingBag, Menu, X } from 'lucide-react'
+"use client"
+import Link from "next/link"
+import { useState } from "react"
+import { useCart } from "@/store/cart"
+import { ShoppingBag, Menu, X } from "lucide-react"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const itemCount = useCart(s => s.itemCount())
+  const F = "var(--font-montserrat)"
+  const C = "var(--font-cormorant)"
 
   return (
-    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(10,10,10,0.95)', backdropFilter: 'blur(20px)', borderBottom: '1px solid #1a1a1a' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px' }}>
-        <Link href="/" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', color: '#c9a96e', letterSpacing: '0.35em', textDecoration: 'none', fontWeight: 400 }}>
-          LUMIÈRE
-        </Link>
-        <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }} className="hidden-mobile">
-          <Link href="/" style={{ color: '#999', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', transition: 'color 0.2s' }}>Accueil</Link>
-          <Link href="/collection" style={{ color: '#999', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', transition: 'color 0.2s' }}>Collection</Link>
-          <Link href="/cart" style={{ position: 'relative', color: '#f5f0e8', textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
-            <ShoppingBag size={20} strokeWidth={1.5} />
-            {itemCount > 0 && (
-              <span style={{ position: 'absolute', top: '-8px', right: '-8px', background: '#c9a96e', color: '#0a0a0a', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', fontWeight: 700 }}>{itemCount}</span>
-            )}
-          </Link>
+    <>
+      <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, height:"72px", background:"rgba(8,8,8,0.88)", backdropFilter:"blur(24px)", borderBottom:"1px solid rgba(255,255,255,0.04)", display:"flex", alignItems:"center", padding:"0 2.5rem", justifyContent:"space-between" }}>
+        <Link href="/" style={{ fontFamily:C, fontSize:"1.4rem", color:"#d4b96a", letterSpacing:"0.45em", textDecoration:"none", fontWeight:400 }}>LUMIÈRE</Link>
+        <div style={{ display:"flex", gap:"3rem", alignItems:"center" }} className="hide-mobile">
+          {[["/" ,"Accueil"],["/collection","Collection"],["/collection","Nouveautés"]].map(([href,label]) => (
+            <Link key={label} href={href} style={{ fontFamily:F, fontSize:"0.62rem", fontWeight:500, letterSpacing:"0.25em", textTransform:"uppercase", color:"rgba(245,240,232,0.65)", textDecoration:"none" }}>{label}</Link>
+          ))}
         </div>
-        <button onClick={() => setOpen(!open)} style={{ background: 'none', border: 'none', color: '#f5f0e8', cursor: 'pointer', display: 'none' }} className="show-mobile">
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-      {open && (
-        <div style={{ background: '#0a0a0a', borderTop: '1px solid #1a1a1a', padding: '1.5rem' }}>
-          <Link href="/" onClick={() => setOpen(false)} style={{ display: 'block', color: '#999', fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.75rem 0', borderBottom: '1px solid #1a1a1a' }}>Accueil</Link>
-          <Link href="/collection" onClick={() => setOpen(false)} style={{ display: 'block', color: '#999', fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.75rem 0', borderBottom: '1px solid #1a1a1a' }}>Collection</Link>
-          <Link href="/cart" onClick={() => setOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f5f0e8', fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.75rem 0' }}>
-            <ShoppingBag size={16} /> Panier {itemCount > 0 && `(${itemCount})`}
+        <div style={{ display:"flex", alignItems:"center", gap:"2rem" }}>
+          <Link href="/cart" style={{ position:"relative", color:"rgba(245,240,232,0.75)", display:"flex" }} className="hide-mobile">
+            <ShoppingBag size={19} strokeWidth={1.5} />
+            {itemCount > 0 && <span style={{ position:"absolute", top:"-6px", right:"-6px", background:"#b8973e", color:"#080808", borderRadius:"50%", width:"16px", height:"16px", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"0.55rem", fontWeight:700, fontFamily:F }}>{itemCount}</span>}
           </Link>
+          <button onClick={() => setOpen(!open)} style={{ background:"none", border:"none", color:"rgba(245,240,232,0.75)", cursor:"pointer", display:"none", alignItems:"center" }} className="show-mobile">
+            {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <div style={{ position:"fixed", inset:0, zIndex:99, background:"#080808", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:"2.5rem" }}>
+          <p style={{ fontFamily:C, fontSize:"1.5rem", color:"#d4b96a", letterSpacing:"0.45em", marginBottom:"2rem" }}>LUMIÈRE</p>
+          {[["/" ,"Accueil"],["/collection","Collection"],["/cart","Panier"]].map(([href,label]) => (
+            <Link key={href} href={href} onClick={() => setOpen(false)} style={{ fontFamily:C, fontSize:"2.5rem", fontWeight:300, color:"rgba(245,240,232,0.85)", textDecoration:"none" }}>{label}</Link>
+          ))}
         </div>
       )}
-      <style>{`
-        @media (max-width: 768px) {
-          .hidden-mobile { display: none !important; }
-          .show-mobile { display: flex !important; }
-        }
-        @media (min-width: 769px) {
-          .show-mobile { display: none !important; }
-          .hidden-mobile { display: flex !important; }
-        }
-      `}</style>
-    </nav>
+    </>
   )
 }
