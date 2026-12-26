@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
       <div style={{ width: '100%', maxWidth: '400px' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: '2rem', color: '#c9a96e', letterSpacing: '0.3em' }}>LUMIÈRE</p>
-          <p style={{ fontSize: '0.65rem', color: '#666', letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '0.5rem' }}>Espace Administration</p>
+          <p style={{ fontSize: '0.65rem', color: '#a39c8f', letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '0.5rem' }}>Espace Administration</p>
         </div>
 
         <div style={{ background: '#111', border: '1px solid #1e1e1e', padding: '2.5rem' }}>
@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        <p style={{ textAlign: 'center', marginTop: '2rem', fontSize: '0.75rem', color: '#444' }}>
+        <p style={{ textAlign: 'center', marginTop: '2rem', fontSize: '0.75rem', color: '#a39c8f' }}>
           Accès réservé aux administrateurs
         </p>
       </div>

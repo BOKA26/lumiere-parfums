@@ -53,3 +53,7 @@ body { background: var(--noir); color: var(--creme); font-family: 'Cormorant Gar
 
 @media (max-width:768px) { .hide-mobile{display:none!important;} .show-mobile{display:flex!important;} }
 @media (min-width:769px) { .show-mobile{display:none!important;} }
+
+@media (max-width:768px) { .grid-2{grid-template-columns:1fr!important;gap:3rem!important;} .btn-primary,.btn-ghost{letter-spacing:.14em;} }
+@media (prefers-reduced-motion:reduce) { *{animation:none!important;transition:none!important;} }
+:focus-visible { outline:2px solid var(--or-clair); outline-offset:3px; }
